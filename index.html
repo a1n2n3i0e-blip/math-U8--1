@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數量關係｜三島孵蛋大冒險（南一六上第八單元）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #e0f2fe 0%, #fef9c3 48%, #ffedd5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1e293b;
+    }
+
+    /* 確保所有 SVG 容器具備明確寬高，絕不塌陷 */
+    .svg-box-island {
+      width: 220px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .svg-box-card {
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+    }
+    .svg-box-stage {
+      width: 185px;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+    }
+    .svg-box-hero {
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+    }
+    .svg-box-gallery {
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* 立體按鈕按壓效果 */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    /* 島嶼輕微漂浮動畫 */
+    @keyframes islandFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .anim-island-float {
+      animation: islandFloat 3.4s ease-in-out infinite;
+    }
+
+    /* 蛋的可愛微晃動 */
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.02); }
+      40% { transform: rotate(4deg) scale(1.02); }
+      60% { transform: rotate(-2deg) scale(1.01); }
+      80% { transform: rotate(2deg) scale(1); }
+    }
+    .anim-egg-wobble {
+      animation: eggWobble 2.8s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* 答對開心跳動發光 */
+    @keyframes eggJump {
+      0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+      30% { transform: translateY(-22px) scale(1.08, 0.94); filter: brightness(1.22); }
+      55% { transform: translateY(0) scale(0.94, 1.06); filter: brightness(1.1); }
+      78% { transform: translateY(-10px) scale(1.03, 0.98); filter: brightness(1.05); }
+    }
+    .anim-egg-jump {
+      animation: eggJump 0.65s ease-out;
+      transform-origin: bottom center;
+    }
+
+    /* 答錯緊張發抖變暗 */
+    @keyframes eggShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); filter: brightness(1); }
+      15% { transform: translateX(-8px) rotate(-6deg); filter: brightness(0.8); }
+      30% { transform: translateX(8px) rotate(6deg); filter: brightness(0.75); }
+      45% { transform: translateX(-6px) rotate(-4deg); filter: brightness(0.82); }
+      60% { transform: translateX(6px) rotate(4deg); filter: brightness(0.88); }
+      75% { transform: translateX(-3px) rotate(-2deg); filter: brightness(0.95); }
+    }
+    .anim-egg-shake {
+      animation: eggShake 0.55s ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    /* 小寵物開心彈跳 */
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-10px) scale(1.03, 0.97); }
+    }
+    .anim-pet-bounce {
+      animation: petBounce 2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* 破殼發光登場 */
+    @keyframes hatchGlow {
+      0% { transform: scale(0.65); opacity: 0; filter: brightness(2.6); }
+      60% { transform: scale(1.08); opacity: 1; filter: brightness(1.25); }
+      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    }
+    .anim-hatch-reveal {
+      animation: hatchGlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 星星冒出動畫 */
+    @keyframes sparklePop {
+      0% { transform: scale(0) translateY(0); opacity: 0; }
+      40% { transform: scale(1.25) translateY(-14px); opacity: 1; }
+      100% { transform: scale(0.5) translateY(-34px); opacity: 0; }
+    }
+    .anim-sparkle {
+      animation: sparklePop 0.85s ease-out forwards;
+    }
+
+    /* 彩色紙屑 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b-2 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- 左側：標題與返回地圖 -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="handleMapClick()" class="flex items-center gap-2 text-left group focus:outline-none min-w-0">
+          <span class="text-2xl sm:text-3xl shrink-0 group-hover:scale-110 transition-transform">🥚</span>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-lg md:text-xl font-black text-sky-800 tracking-tight truncate">
+              數量關係｜三島孵蛋大冒險
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-bold hidden sm:block">
+              南一數學六上・第八單元（8-1、8-2、8-3）
+            </p>
+          </div>
+        </button>
+
+        <button id="nav-map-btn" onclick="handleMapClick()" class="hidden btn-3d shrink-0 items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-black text-xs sm:text-sm border-2 border-amber-300">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">三島地圖</span>
+        </button>
+      </div>
+
+      <!-- 右側：圖鑑、編輯器、音效 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openGalleryModal()" class="btn-3d flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold text-xs sm:text-sm border-2 border-pink-200 shadow-sm">
+          <span>📖</span>
+          <span class="hidden sm:inline">寵物圖鑑</span>
+          <span id="gallery-count-badge" class="bg-pink-500 text-white text-[11px] px-1.5 py-0.5 rounded-full leading-none font-black">0</span>
+        </button>
+
+        <button onclick="openEditorModal()" class="btn-3d flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm border-2 border-sky-200 shadow-sm">
+          <span>⚙️</span>
+          <span class="hidden md:inline">編輯題目（3島題庫）</span>
+          <span class="md:hidden">題庫</span>
+        </button>
+
+        <button id="mute-btn" onclick="toggleMute()" title="切換音效" class="btn-3d w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border-2 border-amber-200 shadow-sm text-base sm:text-lg">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== 畫面一：三座島嶼探險地圖（首頁） ==================== -->
+    <section id="view-map" class="space-y-6">
+      <div class="bg-white/92 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-sky-200 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-sky-800 font-black text-xs sm:text-sm mb-3">
+          <span>⛵</span> 南一數學六上・第八單元《數量關係》
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-2">
+          歡迎來到「三島孵蛋大冒險」！
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
+          選擇一座數學海島登陸，挑選一顆神奇寵物蛋並完成答題挑戰，就能把可愛的小寵物孵出來喔！
+        </p>
+
+        <!-- 三座島嶼卡片 -->
+        <div id="islands-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-7">
+          <!-- 由 JS 動態產生含純內嵌 SVG 的 3 座島嶼卡片 -->
+        </div>
+
+        <!-- 底部簡明規則條 -->
+        <div class="mt-7 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 rounded-2xl p-4 border-2 border-amber-200 text-amber-900 font-black text-xs sm:text-sm md:text-base flex flex-wrap items-center justify-center gap-2">
+          <span>🥚 選蛋</span>
+          <span class="text-amber-500">➔</span>
+          <span>📝 答題闖關</span>
+          <span class="text-amber-500">➔</span>
+          <span class="text-rose-600">❤️ 最多只能錯 3 題（錯第 4 題會孵化失敗需重新挑戰）</span>
+          <span class="text-amber-500">➔</span>
+          <span class="text-emerald-700">🎉 過關孵出專屬小寵物！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面二：選擇想要孵化的寵物蛋 ==================== -->
+    <section id="view-select" class="hidden space-y-6">
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-200 text-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <button onclick="goToMapView()" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm border-2 border-slate-200">
+            ⬅️ 返回三島地圖
+          </button>
+          <span id="select-island-pill" class="px-4 py-1.5 rounded-full font-black text-xs sm:text-sm">
+            🏝️ 島嶼載入中
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+          選擇一顆想在本島孵化的寵物蛋！
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          本島共有 <span id="select-q-count" class="font-black text-sky-700">10</span> 道數學挑戰題，
+          <span class="font-black text-rose-600">最多只能答錯 3 題</span>，準備好了就出發吧！
+        </p>
+
+        <!-- 4 款寵物蛋卡片 -->
+        <div id="egg-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-6">
+          <!-- 由 JS 動態填入 -->
+        </div>
+
+        <div class="mt-8">
+          <button id="start-quiz-btn" onclick="startQuiz()" disabled
+            class="btn-3d px-8 sm:px-12 py-4 rounded-2xl text-lg sm:text-xl font-black text-white bg-slate-300 border-b-4 border-slate-400 cursor-not-allowed transition-all">
+            請先點選一顆寵物蛋
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面三：答題孵化介面 ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- 頂部狀態列 -->
+      <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="quiz-island-tag" class="px-3 py-1 rounded-full font-black text-xs sm:text-sm">
+              🏝️ 8-1 平衡之島
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-sm sm:text-base">
+              第 <span id="q-current-num">1</span> / <span id="q-total-num">10</span> 題
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              答對：<span id="q-correct-count">0</span> 題
+            </span>
+          </div>
+
+          <!-- 3 顆愛心生命值 -->
+          <div class="flex items-center gap-2 bg-rose-50 px-3.5 py-1.5 rounded-2xl border-2 border-rose-200">
+            <span class="text-xs sm:text-sm font-black text-rose-700">剩餘容錯：</span>
+            <div id="hearts-container" class="flex items-center gap-1"></div>
+            <span id="wrong-count-text" class="text-xs font-black text-rose-600 ml-1">(錯 0/3)</span>
+          </div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-rose-400 transition-all duration-500" style="width: 10%"></div>
+        </div>
+
+        <!-- 答錯第 3 題醒目警告橫幅 -->
+        <div id="last-chance-warning" class="hidden mt-3 px-4 py-2.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-800 font-black text-sm sm:text-base text-center animate-pulse">
+          ⚠️ 已經錯 3 題了！接下來的題目不能再錯，否則孵化會失敗喔！
+        </div>
+      </div>
+
+      <!-- 主答題區：左側寵物蛋 + 右側數學題目 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 左側：寵物蛋孵化台 -->
+        <div class="lg:col-span-4 bg-white/95 rounded-3xl p-5 shadow-lg border-4 border-sky-200 text-center flex flex-col items-center">
+          <span id="quiz-egg-badge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-black text-xs mb-2">
+            正在孵化中...
+          </span>
+
+          <div class="relative my-2">
+            <div id="quiz-egg-container" class="svg-box-stage anim-egg-wobble"></div>
+            <div id="egg-fx-layer" class="pointer-events-none absolute inset-0 flex items-center justify-center"></div>
+          </div>
+
+          <p id="egg-status-msg" class="text-sm font-bold text-slate-600 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200 w-full">
+            蛋蛋暖呼呼的，期待你答對數學題！
+          </p>
+        </div>
+
+        <!-- 右側：題目與 A/B/C/D 選項 -->
+        <div class="lg:col-span-8 bg-white/95 rounded-3xl p-5 sm:p-7 shadow-lg border-4 border-amber-200">
+          <h3 id="question-text" class="text-lg sm:text-2xl font-black text-slate-800 leading-relaxed mb-6">
+            題目載入中...
+          </h3>
+
+          <div id="options-container" class="space-y-3"></div>
+
+          <!-- 作答回饋 + 解題小提示 -->
+          <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 space-y-3">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span id="feedback-icon" class="text-2xl sm:text-3xl leading-none shrink-0">🎉</span>
+                <div>
+                  <p id="feedback-title" class="font-black text-base sm:text-lg"></p>
+                  <p id="feedback-ans-line" class="text-sm font-bold mt-0.5"></p>
+                </div>
+              </div>
+              <button id="next-q-btn" onclick="nextQuestion()" class="btn-3d shrink-0 w-full sm:w-auto px-6 py-3 rounded-xl font-black text-white bg-amber-500 hover:bg-amber-600 border-b-4 border-amber-700 shadow-md">
+                下一題 ➜
+              </button>
+            </div>
+            <div id="feedback-explain" class="bg-white/80 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 border border-slate-200">
+              💡 解題小提示：...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面四：孵化成功畫面 ==================== -->
+    <section id="view-success" class="hidden">
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-amber-300 text-center max-w-2xl mx-auto">
+        <div id="success-island-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-black text-sm mb-3">
+          🎉 恭喜過關！
+        </div>
+        <h2 id="success-title" class="text-2xl sm:text-4xl font-black text-amber-600 mb-2">
+          破殼成功！小寵物誕生了！
+        </h2>
+        <p id="success-stats" class="text-slate-600 font-bold text-sm sm:text-base mb-4"></p>
+
+        <!-- 孵出的小寵物 SVG -->
+        <div id="hatched-pet-container" class="svg-box-hero anim-hatch-reveal my-4"></div>
+
+        <!-- 幫小寵物取名收錄圖鑑 -->
+        <div id="naming-box" class="bg-amber-50/90 rounded-2xl p-5 border-2 border-amber-200 max-w-md mx-auto mt-4">
+          <label for="pet-name-input" class="block text-sm font-black text-amber-900 mb-2">
+            ✨ 快幫你的新夥伴取一個可愛的名字吧：
+          </label>
+          <div class="flex gap-2">
+            <input id="pet-name-input" type="text" maxlength="12" placeholder="例如：小算盤、規律寶寶"
+              class="flex-1 px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none font-bold text-slate-800 bg-white" />
+            <button onclick="savePetToGallery()" class="btn-3d px-5 py-2.5 rounded-xl font-black text-white bg-pink-500 hover:bg-pink-600 border-b-4 border-pink-700 shrink-0">
+              💖 收入寵物圖鑑
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-notice" class="hidden mt-4 p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-300 text-emerald-800 font-black max-w-md mx-auto">
+          ✅ 已成功收入「寵物圖鑑」囉！
+        </div>
+
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <button onclick="goToMapView()" class="btn-3d px-6 py-3.5 rounded-2xl font-black text-white bg-sky-500 hover:bg-sky-600 border-b-4 border-sky-700 shadow-md">
+            🗺️ 挑戰其他島嶼
+          </button>
+          <button onclick="goToSelectView(currentIslandId)" class="btn-3d px-6 py-3.5 rounded-2xl font-black text-amber-900 bg-amber-200 hover:bg-amber-300 border-b-4 border-amber-400">
+            🥚 在本島再孵一顆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面五：孵化失敗畫面 ==================== -->
+    <section id="view-fail" class="hidden">
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-indigo-200 text-center max-w-2xl mx-auto">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-black text-sm mb-4">
+          💤 能量不足・蛋蛋沉睡休息中
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-3">
+          答錯超過 3 題，孵化暫停了！
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mb-4 max-w-lg mx-auto font-medium">
+          答錯超過 3 題，蛋蛋累壞進入沉睡休息了！整理一下算式，再挑戰一次吧！
+        </p>
+
+        <!-- 沉睡休息蛋 SVG -->
+        <div id="sleeping-egg-container" class="svg-box-hero my-4"></div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 max-w-md mx-auto mb-6 text-sm font-bold text-slate-600">
+          本次進度：挑戰至第 <span id="fail-q-num" class="text-indigo-600">0</span> 題・答對 <span id="fail-correct-num" class="text-emerald-600">0</span> 題
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="retrySameIsland()" class="btn-3d px-7 py-3.5 rounded-2xl font-black text-white bg-indigo-500 hover:bg-indigo-600 border-b-4 border-indigo-700 shadow-md text-base sm:text-lg">
+            🔄 重新挑戰本島
+          </button>
+          <button onclick="goToMapView()" class="btn-3d px-6 py-3.5 rounded-2xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 border-b-4 border-slate-300 text-base sm:text-lg">
+            🗺️ 返回三島地圖
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 彈窗：寵物圖鑑（支援依島嶼篩選） ==================== -->
+  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl border-4 border-pink-200 overflow-hidden">
+      <div class="px-5 py-4 bg-pink-50 border-b-2 border-pink-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <h3 class="text-xl font-black text-pink-800">我的神奇寵物圖鑑</h3>
+        </div>
+        <button onclick="closeGalleryModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-pink-100 text-pink-700 font-black border-2 border-pink-200">✕</button>
+      </div>
+
+      <!-- 島嶼篩選列 -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2">
+        <button onclick="setGalleryFilter('all')" id="gf-all" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-pink-500 text-white">全部島嶼</button>
+        <button onclick="setGalleryFilter('8-1')" id="gf-8-1" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-orange-50">8-1 平衡之島</button>
+        <button onclick="setGalleryFilter('8-2')" id="gf-8-2" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-purple-50">8-2 魔法搭配島</button>
+        <button onclick="setGalleryFilter('8-3')" id="gf-8-3" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50">8-3 星光規律島</button>
+      </div>
+
+      <div id="gallery-list" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：老師專屬編輯器（3島題庫） ==================== -->
+  <div id="editor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl border-4 border-sky-200 overflow-hidden">
+      <div class="px-5 py-4 bg-sky-50 border-b-2 border-sky-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⚙️</span>
+          <h3 class="text-lg sm:text-xl font-black text-sky-800">老師專屬題庫管理（3 座島嶼）</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetCurrentIslandQuestions()" class="btn-3d px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm border-2 border-amber-300">
+            🔄 重設本島預設題庫
+          </button>
+          <button onclick="closeEditorModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-sky-100 text-sky-700 font-black border-2 border-sky-200">✕</button>
+        </div>
+      </div>
+
+      <!-- 三島分頁 -->
+      <div class="px-5 pt-3 bg-sky-50/50 border-b border-sky-100 flex flex-wrap gap-2">
+        <button onclick="switchEditorIsland('8-1')" id="ed-isl-8-1" class="px-4 py-2 rounded-t-xl font-black text-xs sm:text-sm bg-white text-orange-700 border-t-2 border-x-2 border-orange-200">
+          🏝️ 8-1 平衡之島
+        </button>
+        <button onclick="switchEditorIsland('8-2')" id="ed-isl-8-2" class="px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm text-slate-500 hover:text-slate-700">
+          🏝️ 8-2 魔法搭配島
+        </button>
+        <button onclick="switchEditorIsland('8-3')" id="ed-isl-8-3" class="px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm text-slate-500 hover:text-slate-700">
+          🏝️ 8-3 星光規律島
+        </button>
+      </div>
+
+      <!-- 模式切換：逐題編輯 / 批次匯入 -->
+      <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="switchEditorMode('list')" id="ed-mode-list" class="px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-sky-600 text-white">
+            📝 逐題編輯列表
+          </button>
+          <button onclick="switchEditorMode('batch')" id="ed-mode-batch" class="px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-600 border border-slate-300">
+            📋 批次貼上匯入
+          </button>
+        </div>
+        <button id="add-q-btn" onclick="addNewQuestionToIsland()" class="btn-3d px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300">
+          ➕ 新增一題
+        </button>
+      </div>
+
+      <!-- 逐題編輯列表 -->
+      <div id="editor-panel-list" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+
+      <!-- 批次匯入面板 -->
+      <div id="editor-panel-batch" class="hidden p-5 overflow-y-auto flex-1 space-y-3">
+        <p class="text-sm font-bold text-slate-700">
+          每行輸入一題，格式為：<code class="bg-slate-100 px-2 py-0.5 rounded text-sky-700">題目 | A | B | C | D | 正解(1-4) | 詳解(選填)</code>
+        </p>
+        <textarea id="batch-textarea" rows="12" class="w-full p-3 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none text-sm font-mono leading-relaxed"></textarea>
+        <div class="flex justify-end">
+          <button onclick="applyBatchImport()" class="btn-3d px-6 py-2.5 rounded-xl font-black text-white bg-sky-500 hover:bg-sky-600 border-b-4 border-sky-700">
+            📥 套用本島批次匯入
+          </button>
+        </div>
+      </div>
+
+      <!-- 底部儲存列 -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <span id="editor-status-msg" class="text-xs sm:text-sm font-bold text-emerald-600"></span>
+        <div class="flex gap-2">
+          <button onclick="closeEditorModal()" class="px-4 py-2 rounded-xl font-bold text-slate-600 bg-slate-200 hover:bg-slate-300 text-sm">關閉</button>
+          <button onclick="saveCurrentIslandList()" class="btn-3d px-6 py-2 rounded-xl font-black text-white bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-sm">
+            💾 儲存本島題目
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 確認返回地圖彈窗（取代 confirm） ==================== -->
+  <div id="confirm-map-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-4 border-amber-200 text-center">
+      <div class="text-4xl mb-2">🗺️</div>
+      <h3 class="text-lg font-black text-slate-800 mb-2">確定要返回三島地圖嗎？</h3>
+      <p class="text-sm text-slate-600 mb-5">目前的答題進度將不會保留喔！</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="closeConfirmMapModal()" class="px-5 py-2.5 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">繼續答題</button>
+        <button onclick="confirmGoMap()" class="btn-3d px-5 py-2.5 rounded-xl font-black text-white bg-amber-500 hover:bg-amber-600 border-b-4 border-amber-700">返回地圖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量提示吐司 ==================== -->
+  <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-2xl bg-slate-800 text-white font-bold text-sm shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 島嶼定義與內建 30 題完整精準題庫（每島 10 題，含詳解）
+    // =========================================================================
+    const STORAGE_KEY = "math6_unit8_islands_v1";
+
+    const ISLANDS = [
+      {
+        id: "8-1",
+        code: "8-1",
+        name: "8-1 平衡之島",
+        subtitle: "和、差、積、商不變",
+        cardClass: "bg-gradient-to-b from-orange-50 to-sky-50 border-orange-300 hover:border-orange-400",
+        pillClass: "bg-orange-100 text-orange-800 border border-orange-300",
+        btnClass: "bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 border-orange-700"
+      },
+      {
+        id: "8-2",
+        code: "8-2",
+        name: "8-2 魔法搭配島",
+        subtitle: "搭配問題",
+        cardClass: "bg-gradient-to-b from-purple-50 to-pink-50 border-purple-300 hover:border-purple-400",
+        pillClass: "bg-purple-100 text-purple-800 border border-purple-300",
+        btnClass: "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 border-purple-700"
+      },
+      {
+        id: "8-3",
+        code: "8-3",
+        name: "8-3 星光規律島",
+        subtitle: "規律性問題",
+        cardClass: "bg-gradient-to-b from-emerald-50 to-amber-50 border-emerald-300 hover:border-emerald-400",
+        pillClass: "bg-emerald-100 text-emerald-800 border border-emerald-300",
+        btnClass: "bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 border-emerald-700"
+      }
+    ];
+
+    const DEFAULT_QUESTIONS = {
+      "8-1": [
+        { q: "一條長 120 公分的緞帶，分成甲、乙兩段。如果甲段長 48 公分，乙段長多少公分？", options: ["62 公分", "72 公分", "78 公分", "82 公分"], ans: 1, exp: "總長不變（和不變），乙段 ＝ 120 － 48 ＝ 72 公分。" },
+        { q: "小宇和妹妹共有 500 元，當小宇的錢變多 50 元時，妹妹的錢會如何變化？", options: ["變多 50 元", "變少 50 元", "維持不變", "變成 2 倍"], ans: 1, exp: "兩人總金額固定（和不變），一人多 50 元，另一人就少 50 元。" },
+        { q: "今年小晴 12 歲，爸爸 41 歲。請問 15 年後，爸爸比小晴大幾歲？", options: ["15 歲", "29 歲", "44 歲", "56 歲"], ans: 1, exp: "兩人同時長大，年齡差永遠不變（差不變），41 － 12 ＝ 29 歲。" },
+        { q: "姐姐今年 18 歲，弟弟今年 11 歲。當弟弟 25 歲時，姐姐是幾歲？", options: ["30 歲", "31 歲", "32 歲", "33 歲"], ans: 2, exp: "兩人相差 18 － 11 ＝ 7 歲，弟弟 25 歲時，姐姐是 25 ＋ 7 ＝ 32 歲。" },
+        { q: "下列哪一種情境的兩個數量關係屬於「差不變」？", options: ["買同款鉛筆的枝數與總價錢", "媽媽與兒子的年齡", "面積固定為 36 平方公分的長方形長與寬", "把 100 顆糖果分給兩人各自拿到的顆數"], ans: 1, exp: "媽媽與兒子每年同時增加 1 歲，年齡差距永遠相同，屬於「差不變」。" },
+        { q: "有一個面積固定為 48 平方公分的長方形，當長是 12 公分時，寬是多少公分？", options: ["3 公分", "4 公分", "6 公分", "8 公分"], ans: 1, exp: "長 × 寬 ＝ 面積（積不變），寬 ＝ 48 ÷ 12 ＝ 4 公分。" },
+        { q: "老師準備一箱果凍平分給小朋友，每人分 4 個可分給 15 人。如果改成每人分 6 個，可以分給幾人？", options: ["8 人", "10 人", "12 人", "14 人"], ans: 1, exp: "果凍總數不變（積不變），共 4 × 15 ＝ 60 個，60 ÷ 6 ＝ 10 人。" },
+        { q: "1 枝自動鉛筆賣 25 元，買 3 枝要 75 元，請問買 7 枝要花多少元？", options: ["150 元", "165 元", "175 元", "200 元"], ans: 2, exp: "總價 ÷ 枝數 ＝ 單價 25 元（商不變），25 × 7 ＝ 175 元。" },
+        { q: "小安以固定速率慢跑，2 分鐘跑了 240 公尺。照這樣的速率，跑 600 公尺需要幾分鐘？", options: ["4 分鐘", "5 分鐘", "6 分鐘", "8 分鐘"], ans: 1, exp: "每分鐘跑 240 ÷ 2 ＝ 120 公尺（商不變），600 ÷ 120 ＝ 5 分鐘。" },
+        { q: "超商的礦泉水每瓶售價相同。觀察「購買瓶數」與「總價錢」的關係，這屬於哪一種數量關係？", options: ["和不變", "差不變", "積不變", "商不變"], ans: 3, exp: "總價錢 ÷ 瓶數 ＝ 每瓶單價（固定），因此屬於「商不變」。" }
+      ],
+      "8-2": [
+        { q: "小美有 3 件不同款式的上衣和 4 件不同顏色的褲子，選 1 件上衣配 1 件褲子，共有幾種不同的穿搭方法？", options: ["7 種", "10 種", "12 種", "16 種"], ans: 2, exp: "上衣 3 種 × 褲子 4 種 ＝ 12 種穿搭方法。" },
+        { q: "早餐店有 5 種主餐和 3 種飲料，各選 1 種組成套餐，共有幾種不同的點法？", options: ["8 種", "12 種", "15 種", "18 種"], ans: 2, exp: "主餐 5 種 × 飲料 3 種 ＝ 15 種套餐點法。" },
+        { q: "衣櫃裡有 2 頂帽子、3 件上衣、4 條長褲，各選 1 件來搭配，共有幾種不同的搭配組合？", options: ["9 種", "18 種", "24 種", "36 種"], ans: 2, exp: "2 × 3 × 4 ＝ 24 種搭配組合。" },
+        { q: "從學校到公園有 3 條路，從公園到圖書館有 4 條路。從學校經過公園再到圖書館，共有幾種不同的走法？", options: ["7 種", "10 種", "12 種", "14 種"], ans: 2, exp: "第一段 3 種 × 第二段 4 種 ＝ 12 種走法。" },
+        { q: "飲料店推出「1 杯茶配 1 種配料」，共有 24 種搭配方式。已知茶類有 6 種，請問配料有幾種？", options: ["3 種", "4 種", "6 種", "18 種"], ans: 1, exp: "6 × 配料數 ＝ 24，配料有 24 ÷ 6 ＝ 4 種。" },
+        { q: "餐廳午餐包含「主餐、湯品、甜點」各選 1 樣。主餐有 4 種、湯品有 2 種、甜點有 3 種，共有幾種套餐組合？", options: ["9 種", "18 種", "20 種", "24 種"], ans: 3, exp: "4 × 2 × 3 ＝ 24 種套餐組合。" },
+        { q: "甜點店原本有 4 種蛋糕和 5 種飲料，今天有 1 種蛋糕賣完了。現在選 1 種蛋糕配 1 杯飲料，還有幾種搭配？", options: ["12 種", "15 種", "16 種", "19 種"], ans: 1, exp: "蛋糕剩下 4 － 1 ＝ 3 種，3 × 5 ＝ 15 種搭配方法。" },
+        { q: "用數字卡 1、2、3 排成兩位數，數字不能重複，一共可以排出幾個不同的兩位數？", options: ["3 個", "6 個", "9 個", "12 個"], ans: 1, exp: "十位有 3 種選法、個位剩 2 種選法，3 × 2 ＝ 6 個（12、13、21、23、31、32）。" },
+        { q: "甲、乙、丙、丁 4 位同學參加羽球單打比賽，每兩人都要比 1 場，一共要比賽幾場？", options: ["4 場", "6 場", "8 場", "12 場"], ans: 1, exp: "(4 × 3) ÷ 2 ＝ 6 場（或 3 ＋ 2 ＋ 1 ＝ 6 場）。" },
+        { q: "從甲地到乙地有 3 條不同的道路，小華從甲地到乙地再返回甲地，去程和回程可以走同一條路，共有幾種往返走法？", options: ["6 種", "9 種", "12 種", "15 種"], ans: 1, exp: "去程 3 種 × 回程 3 種 ＝ 9 種往返走法。" }
+      ],
+      "8-3": [
+        { q: "1 張正方形餐桌可坐 4 人，2 張橫向併桌可坐 6 人，3 張可坐 8 人。照此規律，10 張桌子併在一起可坐幾人？", options: ["20 人", "22 人", "24 人", "40 人"], ans: 1, exp: "每多 1 張桌多 2 人，規律為「桌數 × 2 ＋ 2」，10 × 2 ＋ 2 ＝ 22 人。" },
+        { q: "延續正方形餐桌橫向併桌的規律（1 張坐 4 人，每增加 1 張多坐 2 人），如果剛好可以坐 30 人，一共併了幾張桌子？", options: ["13 張", "14 張", "15 張", "16 張"], ans: 1, exp: "扣掉左右兩端 2 人：30 － 2 ＝ 28，28 ÷ 2 ＝ 14 張桌子。" },
+        { q: "用等長吸管橫向排相連的正三角形：排 1 個要 3 根、2 個要 5 根、3 個要 7 根。排 12 個相連的正三角形要幾根？", options: ["24 根", "25 根", "26 根", "36 根"], ans: 1, exp: "每多 1 個三角形多 2 根，規律為「個數 × 2 ＋ 1」，12 × 2 ＋ 1 ＝ 25 根。" },
+        { q: "用等長牙籤橫向排相連的正方形：排 1 個要 4 根、2 個要 7 根、3 個要 10 根。排 8 個相連的正方形需要幾根？", options: ["24 根", "25 根", "28 根", "32 根"], ans: 1, exp: "每多 1 個正方形多 3 根，規律為「個數 × 3 ＋ 1」，8 × 3 ＋ 1 ＝ 25 根。" },
+        { q: "派對氣球按「紅、黃、藍、綠、紅、黃、藍、綠……」重複排列，請問第 30 顆氣球是什麼顏色？", options: ["紅色", "黃色", "藍色", "綠色"], ans: 1, exp: "每 4 顆一循環，30 ÷ 4 ＝ 7 餘 2，第 2 個顏色是「黃色」。" },
+        { q: "火車座位每排 4 個：第 1 排為（1靠窗、2走道、3走道、4靠窗），第 2 排為（5靠窗、6走道、7走道、8靠窗）……。25 號在哪裡？", options: ["靠窗", "靠走道", "無法判斷", "在最後一排中間"], ans: 0, exp: "每 4 號一循環，25 ÷ 4 ＝ 6 餘 1，與 1 號相同都是「靠窗」。" },
+        { q: "觀察數列：3、7、11、15、19、……，照這個規律排下去，第 10 個數是多少？", options: ["35", "37", "39", "43"], ans: 2, exp: "每往後 1 個數加 4，第 10 個數是 3 ＋ 4 × (10 － 1) ＝ 39。" },
+        { q: "將邊長 1 公分的正三角形橫向邊靠邊排成一排：1 個周長 3 公分、2 個周長 4 公分、3 個周長 5 公分。15 個拼起來周長是幾公分？", options: ["15 公分", "16 公分", "17 公分", "18 公分"], ans: 2, exp: "每多拼 1 個周長加 1 公分，規律為「個數 ＋ 2」，15 ＋ 2 ＝ 17 公分。" },
+        { q: "跑道旁按「紅、橙、黃、綠、藍」5 種顏色重複插彩旗，請問第 45 面彩旗是什麼顏色？", options: ["紅色", "橙色", "綠色", "藍色"], ans: 3, exp: "5 面一循環，45 ÷ 5 ＝ 9 剛好整除，對應每組最後一個顏色「藍色」。" },
+        { q: "用小方塊堆階梯：第 1 層 1 個、第 2 層 2 個、第 3 層 3 個……照這樣堆成 6 層階梯，一共需要幾個小方塊？", options: ["15 個", "18 個", "21 個", "24 個"], ans: 2, exp: "1 ＋ 2 ＋ 3 ＋ 4 ＋ 5 ＋ 6 ＝ 21 個小方塊。" }
+      ]
+    };
+
+    const PET_TYPES = [
+      { id: "dragon", eggName: "火焰龍蛋", petName: "可愛小火龍", desc: "暖橘紅火焰蛋殼，充滿熱情能量！", cardBg: "bg-orange-50 hover:bg-orange-100/80 border-orange-200", selectedRing: "ring-4 ring-orange-400 border-orange-500 bg-orange-100/90", badgeColor: "bg-orange-100 text-orange-800" },
+      { id: "unicorn", eggName: "星光獨角獸蛋", petName: "夢幻獨角獸", desc: "粉紫星光蛋殼，閃耀著夢幻光芒！", cardBg: "bg-purple-50 hover:bg-purple-100/80 border-purple-200", selectedRing: "ring-4 ring-purple-400 border-purple-500 bg-purple-100/90", badgeColor: "bg-purple-100 text-purple-800" },
+      { id: "shiba", eggName: "森林柴犬蛋", petName: "元氣小柴犬", desc: "嫩綠森林蛋殼，印著可愛小腳印！", cardBg: "bg-emerald-50 hover:bg-emerald-100/80 border-emerald-200", selectedRing: "ring-4 ring-emerald-400 border-emerald-500 bg-emerald-100/90", badgeColor: "bg-emerald-100 text-emerald-800" },
+      { id: "penguin", eggName: "海洋企鵝蛋", petName: "呆萌小企鵝", desc: "天藍水波蛋殼，飄著清涼小雪花！", cardBg: "bg-sky-50 hover:bg-sky-100/80 border-sky-200", selectedRing: "ring-4 ring-sky-400 border-sky-500 bg-sky-100/90", badgeColor: "bg-sky-100 text-sky-800" }
+    ];
+
+    // =========================================================================
+    // 2. 純內嵌 SVG 繪製函式（所有漸層 ID 獨立編號，絕不衝突）
+    // =========================================================================
+    let svgUid = 1;
+    function nextUid() { return "s" + (svgUid++); }
+
+    /**
+     * 三座島嶼專屬 SVG 插圖（寬 220, 高 150）
+     */
+    function getIslandSVG(islandId) {
+      const uid = nextUid();
+      if (islandId === "8-1") {
+        // 8-1 平衡之島：溫暖珊瑚橘與天藍色，天平與海島
+        return `
+          <svg viewBox="0 0 240 160" width="220" height="150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+              </linearGradient>
+              <linearGradient id="sea_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="228" height="148" rx="22" fill="url(#sky_${uid})" stroke="#7dd3fc" stroke-width="3"/>
+            <!-- 暖陽 -->
+            <circle cx="196" cy="34" r="16" fill="#fde047" stroke="#fb923c" stroke-width="3"/>
+            <!-- 海洋 -->
+            <path d="M6 116 Q65 106 120 116 T234 116 L234 132 Q234 154 212 154 L28 154 Q6 154 6 132 Z" fill="url(#sea_${uid})"/>
+            <!-- 珊瑚橘沙灘海島 -->
+            <path d="M36 124 Q120 74 204 124 Q120 138 36 124 Z" fill="#fdba74" stroke="#ea580c" stroke-width="3.5"/>
+            <path d="M62 114 Q120 90 178 114 Q120 122 62 114 Z" fill="#fb923c" opacity="0.6"/>
+            <!-- 平衡天平 -->
+            <rect x="115" y="48" width="10" height="58" rx="4" fill="#9a3412"/>
+            <ellipse cx="120" cy="108" rx="24" ry="7" fill="#c2410c"/>
+            <rect x="64" y="54" width="112" height="7" rx="3.5" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="120" cy="57" r="7" fill="#fef08a" stroke="#9a3412" stroke-width="2.5"/>
+            <!-- 左盤 -->
+            <line x1="74" y1="61" x2="64" y2="86" stroke="#7c2d12" stroke-width="2.5"/>
+            <line x1="74" y1="61" x2="84" y2="86" stroke="#7c2d12" stroke-width="2.5"/>
+            <path d="M56 86 Q74 100 92 86 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+            <!-- 右盤 -->
+            <line x1="166" y1="61" x2="156" y2="86" stroke="#7c2d12" stroke-width="2.5"/>
+            <line x1="166" y1="61" x2="176" y2="86" stroke="#7c2d12" stroke-width="2.5"/>
+            <path d="M148 86 Q166 100 184 86 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+            <!-- 海洋波紋 -->
+            <path d="M40 138 Q56 132 72 138 M156 140 Q174 134 192 140" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        `;
+      }
+
+      if (islandId === "8-2") {
+        // 8-2 魔法搭配島：夢幻紫與粉紅色，彩虹橋與魔法寶箱海島
+        return `
+          <svg viewBox="0 0 240 160" width="220" height="150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f3e8ff"/>
+                <stop offset="100%" stop-color="#fce7f3"/>
+              </linearGradient>
+              <linearGradient id="sea_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#9333ea"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="228" height="148" rx="22" fill="url(#sky_${uid})" stroke="#d8b4fe" stroke-width="3"/>
+            <!-- 彩虹橋 -->
+            <path d="M42 114 A78 72 0 0 1 198 114" fill="none" stroke="#f472b6" stroke-width="9" stroke-linecap="round"/>
+            <path d="M51 114 A69 63 0 0 1 189 114" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round"/>
+            <path d="M60 114 A60 54 0 0 1 180 114" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
+            <!-- 夢幻海洋 -->
+            <path d="M6 118 Q65 108 120 118 T234 118 L234 132 Q234 154 212 154 L28 154 Q6 154 6 132 Z" fill="url(#sea_${uid})"/>
+            <!-- 粉紫海島 -->
+            <path d="M38 124 Q120 82 202 124 Q120 138 38 124 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="3.5"/>
+            <!-- 魔法寶箱 / 衣櫥 -->
+            <rect x="92" y="74" width="56" height="38" rx="6" fill="#a855f7" stroke="#581c87" stroke-width="3.5"/>
+            <path d="M88 78 Q120 56 152 78 Z" fill="#ec4899" stroke="#581c87" stroke-width="3.5"/>
+            <rect x="114" y="74" width="12" height="38" fill="#fde047" stroke="#581c87" stroke-width="2"/>
+            <circle cx="120" cy="88" r="5" fill="#ffffff" stroke="#581c87" stroke-width="2"/>
+            <!-- 閃耀星星 -->
+            <polygon points="58,42 61,49 68,49 62,54 64,61 58,56 52,61 54,54 48,49 55,49" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+            <polygon points="184,36 187,43 194,43 188,48 190,55 184,50 178,55 180,48 174,43 181,43" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+            <path d="M44 138 Q62 132 80 138 M152 140 Q170 134 188 140" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        `;
+      }
+
+      // 8-3 星光規律島：翡翠綠與金黃色，星星燈塔與幾何積木海島
+      return `
+        <svg viewBox="0 0 240 160" width="220" height="150" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d1fae5"/>
+              <stop offset="100%" stop-color="#fef9c3"/>
+            </linearGradient>
+            <linearGradient id="sea_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="228" height="148" rx="22" fill="url(#sky_${uid})" stroke="#6ee7b7" stroke-width="3"/>
+          <!-- 翡翠海洋 -->
+          <path d="M6 118 Q65 108 120 118 T234 118 L234 132 Q234 154 212 154 L28 154 Q6 154 6 132 Z" fill="url(#sea_${uid})"/>
+          <!-- 翠綠海島 -->
+          <path d="M36 124 Q120 80 204 124 Q120 138 36 124 Z" fill="#86efac" stroke="#15803d" stroke-width="3.5"/>
+          <!-- 星星燈塔 -->
+          <polygon points="88,112 96,52 114,52 122,112" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+          <polygon points="92,82 94,68 116,68 118,82" fill="#f59e0b"/>
+          <rect x="94" y="42" width="22" height="12" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+          <polygon points="105,16 109,28 122,28 111,35 115,46 105,39 95,46 99,35 88,28 101,28" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+          <!-- 幾何積木階梯（規律圖示） -->
+          <rect x="136" y="96" width="16" height="16" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <rect x="152" y="96" width="16" height="16" rx="2" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+          <rect x="152" y="80" width="16" height="16" rx="2" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
+          <rect x="168" y="96" width="16" height="16" rx="2" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/>
+          <rect x="168" y="80" width="16" height="16" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <rect x="168" y="64" width="16" height="16" rx="2" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/>
+          <path d="M44 138 Q62 132 80 138 M152 140 Q170 134 188 140" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * 4 款寵物蛋 SVG（支援 crackLevel 0~3 與 showSweat）
+     */
+    function getEggSVG(typeId, size = 160, crackLevel = 0, showSweat = false) {
+      const uid = nextUid();
+      let defs = "";
+      let pattern = "";
+      let strokeColor = "#7c2d12";
+
+      if (typeId === "dragon") {
+        strokeColor = "#9a3412";
+        defs = `<radialGradient id="eg_${uid}" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde047"/><stop offset="45%" stop-color="#fb923c"/><stop offset="100%" stop-color="#dc2626"/></radialGradient>`;
+        pattern = `
+          <path d="M52 135 Q68 95 82 125 Q98 85 112 122 Q128 96 146 135 Q130 164 100 168 Q70 164 52 135 Z" fill="#fef08a" opacity="0.85"/>
+          <path d="M66 145 Q80 118 94 138 Q106 112 120 140 Q132 126 136 146 Q120 165 100 167 Q80 165 66 145 Z" fill="#f97316" opacity="0.9"/>
+          <circle cx="72" cy="78" r="7" fill="#fef08a" opacity="0.7"/>
+          <circle cx="132" cy="86" r="5" fill="#fef08a" opacity="0.7"/>
+        `;
+      } else if (typeId === "unicorn") {
+        strokeColor = "#6b21a8";
+        defs = `<linearGradient id="eg_${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="50%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>`;
+        pattern = `
+          <path d="M46 120 Q100 98 154 120 Q150 138 145 144 Q100 124 55 144 Q50 138 46 120 Z" fill="#fef08a" opacity="0.75"/>
+          <path d="M52 136 Q100 116 148 136 Q142 150 134 156 Q100 138 66 156 Q58 150 52 136 Z" fill="#93c5fd" opacity="0.75"/>
+          <polygon points="100,66 105,80 120,80 108,89 112,103 100,94 88,103 92,89 80,80 95,80" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <polygon points="68,94 70,100 76,100 71,104 73,110 68,106 63,110 65,104 60,100 66,100" fill="#ffffff"/>
+          <polygon points="134,88 136,94 142,94 137,98 139,104 134,100 129,104 131,98 126,94 132,94" fill="#ffffff"/>
+        `;
+      } else if (typeId === "shiba") {
+        strokeColor = "#166534";
+        defs = `<radialGradient id="eg_${uid}" cx="38%" cy="30%" r="72%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#bbf7d0"/><stop offset="100%" stop-color="#4ade80"/></radialGradient>`;
+        pattern = `
+          <path d="M62 88 Q78 68 94 84 Q78 102 62 88 Z" fill="#16a34a"/>
+          <path d="M64 88 L90 84" stroke="#dcfce7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M138 92 Q122 72 106 88 Q122 106 138 92 Z" fill="#22c55e"/>
+          <ellipse cx="100" cy="134" rx="14" ry="11" fill="#d97706" opacity="0.85"/>
+          <circle cx="84" cy="118" r="5.5" fill="#d97706" opacity="0.85"/>
+          <circle cx="95" cy="112" r="5.5" fill="#d97706" opacity="0.85"/>
+          <circle cx="106" cy="112" r="5.5" fill="#d97706" opacity="0.85"/>
+          <circle cx="117" cy="118" r="5.5" fill="#d97706" opacity="0.85"/>
+        `;
+      } else {
+        strokeColor = "#0369a1";
+        defs = `<radialGradient id="eg_${uid}" cx="36%" cy="28%" r="72%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="52%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></radialGradient>`;
+        pattern = `
+          <path d="M46 126 Q64 114 82 126 T118 126 T154 126 L150 144 Q130 162 100 168 Q70 162 50 144 Z" fill="#ffffff" opacity="0.6"/>
+          <circle cx="72" cy="84" r="9" fill="#ffffff" opacity="0.7" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="128" cy="96" r="7" fill="#ffffff" opacity="0.7" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="114" cy="70" r="5" fill="#ffffff" opacity="0.8"/>
+          <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+            <line x1="100" y1="88" x2="100" y2="112"/><line x1="88" y1="100" x2="112" y2="100"/>
+            <line x1="92" y1="92" x2="108" y2="108"/><line x1="108" y1="92" x2="92" y2="108"/>
+          </g>
+        `;
+      }
+
+      let cracks = "";
+      if (crackLevel >= 1) cracks += `<path d="M96 34 L88 52 L100 62 L92 78" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (crackLevel >= 2) cracks += `<path d="M100 62 L118 72 L110 88 L124 98" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (crackLevel >= 3) cracks += `<path d="M92 78 L72 90 L82 108 L64 118" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 34 L88 52 L100 62 L118 72" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" opacity="0.9"/>`;
+
+      const sweat = showSweat ? `<path d="M160 54 Q170 70 160 76 Q150 70 160 54 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><path d="M174 74 Q181 86 174 90 Q167 86 174 74 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>` : "";
+      const glow = crackLevel >= 3 ? `<ellipse cx="100" cy="105" rx="68" ry="78" fill="#fef08a" opacity="0.35"/>` : "";
+
+      return `
+        <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            ${defs}
+            <clipPath id="clip_${uid}">
+              <path d="M100 26 C140 26 162 84 158 128 C154 162 132 174 100 174 C68 174 46 162 42 128 C38 84 60 26 100 26 Z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="100" cy="178" rx="52" ry="10" fill="#94a3b8" opacity="0.35"/>
+          ${glow}
+          <path d="M100 26 C140 26 162 84 158 128 C154 162 132 174 100 174 C68 174 46 162 42 128 C38 84 60 26 100 26 Z"
+                fill="url(#eg_${uid})" stroke="${strokeColor}" stroke-width="5"/>
+          <g clip-path="url(#clip_${uid})">${pattern}</g>
+          <ellipse cx="74" cy="64" rx="11" ry="20" transform="rotate(-22 74 64)" fill="#ffffff" opacity="0.45"/>
+          <circle cx="65" cy="90" r="4" fill="#ffffff" opacity="0.45"/>
+          ${cracks}
+          ${sweat}
+        </svg>
+      `;
+    }
+
+    /**
+     * 4 隻可愛小寵物 SVG
+     */
+    function getPetSVG(typeId, size = 200) {
+      const uid = nextUid();
+      if (typeId === "dragon") {
+        return `
+          <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="dr_${uid}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
+            <ellipse cx="100" cy="180" rx="58" ry="11" fill="#94a3b8" opacity="0.3"/>
+            <path d="M138 148 Q170 144 174 118" fill="none" stroke="#ea580c" stroke-width="14" stroke-linecap="round"/>
+            <path d="M174 118 Q162 96 176 82 Q188 98 184 114 Q179 124 174 118 Z" fill="#ef4444"/>
+            <path d="M175 114 Q169 102 176 92 Q182 102 179 112 Z" fill="#fde047"/>
+            <path d="M62 114 Q30 88 38 124 Q46 134 62 128 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M138 114 Q170 88 162 124 Q154 134 138 128 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="100" cy="134" rx="42" ry="40" fill="url(#dr_${uid})" stroke="#9a3412" stroke-width="4"/>
+            <ellipse cx="100" cy="140" rx="26" ry="28" fill="#fef08a"/>
+            <ellipse cx="76" cy="170" rx="14" ry="9" fill="#ea580c" stroke="#9a3412" stroke-width="3.5"/>
+            <ellipse cx="124" cy="170" rx="14" ry="9" fill="#ea580c" stroke="#9a3412" stroke-width="3.5"/>
+            <polygon points="74,48 64,26 86,40" fill="#fef08a" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="126,48 136,26 114,40" fill="#fef08a" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="100" cy="78" rx="44" ry="38" fill="url(#dr_${uid})" stroke="#9a3412" stroke-width="4"/>
+            <circle cx="80" cy="76" r="10" fill="#1e293b"/><circle cx="77" cy="72" r="4" fill="#ffffff"/>
+            <circle cx="120" cy="76" r="10" fill="#1e293b"/><circle cx="117" cy="72" r="4" fill="#ffffff"/>
+            <ellipse cx="66" cy="88" rx="7" ry="4" fill="#fda4af" opacity="0.8"/>
+            <ellipse cx="134" cy="88" rx="7" ry="4" fill="#fda4af" opacity="0.8"/>
+            <path d="M90 92 Q100 102 110 92" fill="none" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (typeId === "unicorn") {
+        return `
+          <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="un_${uid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+            <ellipse cx="100" cy="180" rx="58" ry="11" fill="#94a3b8" opacity="0.3"/>
+            <path d="M138 142 Q174 128 172 154 Q166 170 144 160 Z" fill="url(#un_${uid})" stroke="#7e22ce" stroke-width="3"/>
+            <ellipse cx="100" cy="138" rx="40" ry="36" fill="#ffffff" stroke="#a855f7" stroke-width="4"/>
+            <rect x="68" y="156" width="16" height="22" rx="8" fill="#ffffff" stroke="#a855f7" stroke-width="3.5"/>
+            <rect x="68" y="168" width="16" height="10" rx="4" fill="#f472b6"/>
+            <rect x="116" y="156" width="16" height="22" rx="8" fill="#ffffff" stroke="#a855f7" stroke-width="3.5"/>
+            <rect x="116" y="168" width="16" height="10" rx="4" fill="#f472b6"/>
+            <path d="M64 60 Q48 76 58 98 Q46 112 64 120" fill="url(#un_${uid})" stroke="#7e22ce" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="70,52 60,26 84,44" fill="#ffffff" stroke="#a855f7" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="130,52 140,26 116,44" fill="#ffffff" stroke="#a855f7" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="100,14 90,50 110,50" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="100" cy="82" rx="42" ry="36" fill="#ffffff" stroke="#a855f7" stroke-width="4"/>
+            <path d="M84 48 Q100 66 118 48 Q112 66 96 64 Q82 64 84 48 Z" fill="url(#un_${uid})"/>
+            <circle cx="80" cy="82" r="9.5" fill="#4c1d95"/><circle cx="77" cy="78" r="3.8" fill="#ffffff"/>
+            <circle cx="120" cy="82" r="9.5" fill="#4c1d95"/><circle cx="117" cy="78" r="3.8" fill="#ffffff"/>
+            <ellipse cx="66" cy="94" rx="7" ry="4" fill="#fbcfe8"/><ellipse cx="134" cy="94" rx="7" ry="4" fill="#fbcfe8"/>
+            <path d="M92 98 Q100 106 108 98" fill="none" stroke="#9333ea" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (typeId === "shiba") {
+        return `
+          <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="180" rx="58" ry="11" fill="#94a3b8" opacity="0.3"/>
+            <path d="M138 148 Q170 132 162 114 Q152 104 144 118" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round"/>
+            <ellipse cx="100" cy="140" rx="40" ry="36" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>
+            <ellipse cx="100" cy="146" rx="25" ry="26" fill="#fffbeb"/>
+            <ellipse cx="76" cy="172" rx="13" ry="8" fill="#fffbeb" stroke="#92400e" stroke-width="3.5"/>
+            <ellipse cx="124" cy="172" rx="13" ry="8" fill="#fffbeb" stroke="#92400e" stroke-width="3.5"/>
+            <polygon points="64,62 56,28 86,46" fill="#f59e0b" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="136,62 144,28 114,46" fill="#f59e0b" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M100 40 Q100 22 116 20 Q114 36 100 40 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+            <ellipse cx="100" cy="84" rx="46" ry="40" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>
+            <path d="M56 92 Q78 82 100 94 Q122 82 144 92 Q142 122 100 124 Q58 122 56 92 Z" fill="#fffbeb"/>
+            <ellipse cx="82" cy="66" rx="5" ry="3" fill="#fffbeb"/><ellipse cx="118" cy="66" rx="5" ry="3" fill="#fffbeb"/>
+            <circle cx="80" cy="80" r="7.5" fill="#1e293b"/><circle cx="78" cy="77" r="2.8" fill="#ffffff"/>
+            <circle cx="120" cy="80" r="7.5" fill="#1e293b"/><circle cx="118" cy="77" r="2.8" fill="#ffffff"/>
+            <ellipse cx="100" cy="92" rx="6" ry="4.5" fill="#1e293b"/>
+            <path d="M90 100 Q95 106 100 100 Q105 106 110 100" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M95 103 Q100 116 105 103 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+            <ellipse cx="66" cy="96" rx="7" ry="4" fill="#fda4af" opacity="0.75"/>
+            <ellipse cx="134" cy="96" rx="7" ry="4" fill="#fda4af" opacity="0.75"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="180" rx="56" ry="11" fill="#94a3b8" opacity="0.3"/>
+          <ellipse cx="78" cy="172" rx="16" ry="9" fill="#fb923c" stroke="#c2410c" stroke-width="3.5"/>
+          <ellipse cx="122" cy="172" rx="16" ry="9" fill="#fb923c" stroke="#c2410c" stroke-width="3.5"/>
+          <ellipse cx="100" cy="108" rx="52" ry="64" fill="#38bdf8" stroke="#0369a1" stroke-width="4.5"/>
+          <ellipse cx="44" cy="116" rx="12" ry="26" transform="rotate(22 44 116)" fill="#0284c7" stroke="#0369a1" stroke-width="3.5"/>
+          <ellipse cx="156" cy="116" rx="12" ry="26" transform="rotate(-22 156 116)" fill="#0284c7" stroke="#0369a1" stroke-width="3.5"/>
+          <path d="M64 82 Q64 56 84 62 Q100 72 116 62 Q136 56 136 82 Q144 148 100 162 Q56 148 64 82 Z" fill="#ffffff"/>
+          <circle cx="80" cy="84" r="8.5" fill="#1e293b"/><circle cx="77" cy="81" r="3" fill="#ffffff"/>
+          <circle cx="120" cy="84" r="8.5" fill="#1e293b"/><circle cx="117" cy="81" r="3" fill="#ffffff"/>
+          <ellipse cx="66" cy="96" rx="7.5" ry="4.5" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="134" cy="96" rx="7.5" ry="4.5" fill="#fda4af" opacity="0.85"/>
+          <polygon points="90,94 110,94 100,108" fill="#fb923c" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="60" y="114" width="80" height="16" rx="8" fill="#f43f5e" stroke="#be123c" stroke-width="3"/>
+          <rect x="74" y="115" width="10" height="14" fill="#fde047"/>
+          <rect x="116" y="115" width="10" height="14" fill="#fde047"/>
+          <path d="M116 128 L130 128 L134 150 L118 148 Z" fill="#f43f5e" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * 沉睡休息蛋 SVG（帶 Zzz 泡泡）
+     */
+    function getSleepingEggSVG(size = 210) {
+      return `
+        <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="176" rx="64" ry="12" fill="#94a3b8" opacity="0.3"/>
+          <rect x="44" y="138" width="112" height="36" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="3.5"/>
+          <path d="M100 44 C132 44 150 92 146 130 C142 158 124 166 100 166 C76 166 58 158 54 130 C50 92 68 44 100 44 Z"
+                fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+          <path d="M74 96 Q82 104 90 96" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M110 96 Q118 104 126 96" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="70" cy="106" rx="6" ry="3.5" fill="#fda4af" opacity="0.7"/>
+          <ellipse cx="130" cy="106" rx="6" ry="3.5" fill="#fda4af" opacity="0.7"/>
+          <path d="M46 122 Q100 108 154 122 L158 164 Q100 176 42 164 Z" fill="#818cf8" stroke="#4338ca" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M48 122 Q100 110 152 122 L153 134 Q100 122 47 134 Z" fill="#c7d2fe"/>
+          <circle cx="150" cy="58" r="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+          <text x="142" y="65" font-size="18" font-weight="900" fill="#4f46e5">Z</text>
+          <circle cx="168" cy="38" r="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="2"/>
+          <text x="163" y="43" font-size="13" font-weight="900" fill="#6366f1">z</text>
+        </svg>
+      `;
+    }
+
+    function getHeartSVG(intact) {
+      if (intact) {
+        return `<svg viewBox="0 0 32 32" width="24" height="24"><path d="M16 28 C16 28 4 20 4 11 C4 7 7 4 11 4 C13.5 4 15.2 5.4 16 7 C16.8 5.4 18.5 4 21 4 C25 4 28 7 28 11 C28 20 16 28 16 28 Z" fill="#f43f5e" stroke="#be123c" stroke-width="2"/><circle cx="10.5" cy="9.5" r="2" fill="#ffffff" opacity="0.65"/></svg>`;
+      }
+      return `<svg viewBox="0 0 32 32" width="24" height="24" opacity="0.45"><path d="M16 28 C16 28 4 20 4 11 C4 7 7 4 11 4 C13.5 4 15.2 5.4 16 7 C16.8 5.4 18.5 4 21 4 C25 4 28 7 28 11 C28 20 16 28 16 28 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><path d="M16 7 L13 14 L18 18 L15 26" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    // =========================================================================
+    // 3. Web Audio API 可愛音效系統
+    // =========================================================================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, duration, type = "sine", offset = 0, vol = 0.16) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + offset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playClickSound() { playTone(520, 0.08, "triangle", 0, 0.12); }
+    function playCorrectSound() {
+      playTone(587.33, 0.13, "sine", 0, 0.18);
+      playTone(880.00, 0.26, "sine", 0.11, 0.20);
+    }
+    function playWrongSound() {
+      playTone(250, 0.16, "sawtooth", 0, 0.12);
+      playTone(185, 0.28, "sawtooth", 0.14, 0.12);
+    }
+    function playFailSleepSound() {
+      playTone(392, 0.22, "sine", 0, 0.14);
+      playTone(329.63, 0.24, "sine", 0.20, 0.14);
+      playTone(261.63, 0.40, "sine", 0.42, 0.14);
+    }
+    function playHatchFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+      const times = [0, 0.12, 0.24, 0.38, 0.56, 0.70];
+      const durs  = [0.12, 0.12, 0.14, 0.18, 0.12, 0.45];
+      notes.forEach((n, i) => playTone(n, durs[i], "triangle", times[i], 0.2));
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("mute-btn").textContent = isMuted ? "🔇" : "🔊";
+      showToast(isMuted ? "已關閉音效" : "已開啟音效 🔊");
+    }
+
+    // =========================================================================
+    // 4. 狀態管理與 localStorage
+    // =========================================================================
+    let appData = {
+      questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+      gallery: []
+    };
+
+    let currentView = "map"; // map | select | quiz | success | fail
+    let currentIslandId = "8-1";
+    let selectedEggId = null;
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let isAnswered = false;
+    let galleryFilter = "all";
+    let editorIslandId = "8-1";
+    let editorMode = "list"; // list | batch
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.questions) {
+            ["8-1", "8-2", "8-3"].forEach(id => {
+              if (Array.isArray(parsed.questions[id]) && parsed.questions[id].length > 0) {
+                appData.questions[id] = parsed.questions[id];
+              }
+            });
+          }
+          if (parsed && Array.isArray(parsed.gallery)) {
+            appData.gallery = parsed.gallery;
+          }
+        }
+      } catch (e) {
+        appData = { questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)), gallery: [] };
+      }
+      updateGalleryBadge();
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function updateGalleryBadge() {
+      document.getElementById("gallery-count-badge").textContent = appData.gallery.length;
+    }
+
+    function getIslandMeta(id) {
+      return ISLANDS.find(i => i.id === id) || ISLANDS[0];
+    }
+
+    // =========================================================================
+    // 5. 畫面切換與畫面一：三座島嶼地圖
+    // =========================================================================
+    function switchView(viewName) {
+      currentView = viewName;
+      ["map", "select", "quiz", "success", "fail"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      const navMapBtn = document.getElementById("nav-map-btn");
+      if (viewName === "map") {
+        navMapBtn.classList.add("hidden");
+        navMapBtn.classList.remove("flex");
+      } else {
+        navMapBtn.classList.remove("hidden");
+        navMapBtn.classList.add("flex");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderIslandsMap() {
+      const grid = document.getElementById("islands-grid");
+      grid.innerHTML = ISLANDS.map((isl, idx) => {
+        const qCount = appData.questions[isl.id].length;
+        const hatchedCount = appData.gallery.filter(g => g.islandId === isl.id).length;
+        return `
+          <div class="rounded-3xl p-5 border-4 shadow-lg flex flex-col items-center justify-between transition-all ${isl.cardClass}">
+            <div class="w-full flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-black ${isl.pillClass}">共 ${qCount} 題</span>
+              <span class="px-3 py-1 rounded-full text-xs font-black bg-white/90 text-pink-600 border border-pink-200">
+                🐾 已孵出 ${hatchedCount} 隻
+              </span>
+            </div>
+
+            <div class="svg-box-island anim-island-float my-2" style="animation-delay: ${idx * 0.4}s">
+              ${getIslandSVG(isl.id)}
+            </div>
+
+            <div class="mt-2 mb-4">
+              <h3 class="text-xl sm:text-2xl font-black text-slate-800">${isl.name}</h3>
+              <p class="text-sm font-bold text-slate-600 mt-1">${isl.subtitle}</p>
+            </div>
+
+            <button onclick="goToSelectView('${isl.id}')" class="btn-3d w-full py-3.5 rounded-2xl font-black text-white text-base sm:text-lg border-b-4 shadow-md ${isl.btnClass}">
+              ⛵ 登島孵蛋去！
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function goToMapView() {
+      playClickSound();
+      renderIslandsMap();
+      switchView("map");
+    }
+
+    function handleMapClick() {
+      if (currentView === "quiz") {
+        document.getElementById("confirm-map-modal").classList.remove("hidden");
+      } else {
+        goToMapView();
+      }
+    }
+
+    function closeConfirmMapModal() {
+      document.getElementById("confirm-map-modal").classList.add("hidden");
+    }
+
+    function confirmGoMap() {
+      closeConfirmMapModal();
+      goToMapView();
+    }
+
+    // =========================================================================
+    // 6. 畫面二：選擇寵物蛋
+    // =========================================================================
+    function goToSelectView(islandId) {
+      playClickSound();
+      currentIslandId = islandId;
+      selectedEggId = null;
+      const isl = getIslandMeta(islandId);
+      const pill = document.getElementById("select-island-pill");
+      pill.className = `px-4 py-1.5 rounded-full font-black text-xs sm:text-sm ${isl.pillClass}`;
+      pill.textContent = `🏝️ ${isl.name}：${isl.subtitle}`;
+      document.getElementById("select-q-count").textContent = appData.questions[islandId].length;
+      renderEggCards();
+      switchView("select");
+    }
+
+    function renderEggCards() {
+      const grid = document.getElementById("egg-cards-grid");
+      grid.innerHTML = PET_TYPES.map(pet => {
+        const isSel = selectedEggId === pet.id;
+        return `
+          <button type="button" onclick="selectEgg('${pet.id}')"
+            class="btn-3d rounded-3xl p-4 border-4 text-center flex flex-col items-center transition-all cursor-pointer ${isSel ? pet.selectedRing : pet.cardBg}">
+            <div class="svg-box-card ${isSel ? 'anim-egg-wobble' : ''}">
+              ${getEggSVG(pet.id, 146, 0, false)}
+            </div>
+            <h3 class="text-lg font-black text-slate-800 mt-2">${pet.eggName}</h3>
+            <p class="text-xs text-slate-600 font-medium mt-1">${pet.desc}</p>
+            <span class="mt-3 px-3 py-1 rounded-full text-xs font-black ${isSel ? 'bg-amber-500 text-white' : 'bg-white text-slate-500 border border-slate-200'}">
+              ${isSel ? '✨ 已選擇' : '點我選擇'}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      const btn = document.getElementById("start-quiz-btn");
+      if (selectedEggId) {
+        btn.disabled = false;
+        btn.className = "btn-3d px-8 sm:px-12 py-4 rounded-2xl text-lg sm:text-xl font-black text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-b-4 border-orange-700 shadow-lg cursor-pointer";
+        btn.textContent = "✨ 開始答題孵化！";
+      } else {
+        btn.disabled = true;
+        btn.className = "btn-3d px-8 sm:px-12 py-4 rounded-2xl text-lg sm:text-xl font-black text-white bg-slate-300 border-b-4 border-slate-400 cursor-not-allowed";
+        btn.textContent = "請先點選一顆寵物蛋";
+      }
+    }
+
+    function selectEgg(id) {
+      playClickSound();
+      selectedEggId = id;
+      renderEggCards();
+    }
+
+    // =========================================================================
+    // 7. 畫面三：答題孵化介面（嚴格 3 題容錯 + 詳解）
+    // =========================================================================
+    function startQuiz() {
+      if (!selectedEggId) return;
+      const qList = appData.questions[currentIslandId];
+      if (!qList || qList.length === 0) {
+        showToast("⚠️ 本島目前沒有題目，請先至題庫編輯器新增！");
+        return;
+      }
+      playClickSound();
+      currentIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      isAnswered = false;
+      switchView("quiz");
+      renderQuestion();
+    }
+
+    function retrySameIsland() {
+      startQuiz();
+    }
+
+    function getCrackLevel() {
+      const total = appData.questions[currentIslandId].length || 10;
+      const ratio = correctCount / total;
+      if (ratio >= 0.75) return 3;
+      if (ratio >= 0.50) return 2;
+      if (ratio >= 0.25) return 1;
+      return 0;
+    }
+
+    function renderQuizEgg(animClass = "anim-egg-wobble", showSweat = false) {
+      const container = document.getElementById("quiz-egg-container");
+      const crackLevel = getCrackLevel();
+      container.className = "svg-box-stage " + animClass;
+      container.innerHTML = getEggSVG(selectedEggId, 175, crackLevel, showSweat);
+
+      const pet = PET_TYPES.find(p => p.id === selectedEggId);
+      const badge = document.getElementById("quiz-egg-badge");
+      badge.className = `px-3 py-1 rounded-full font-black text-xs mb-2 ${pet.badgeColor}`;
+      const stages = ["能量蓄力中", "出現裂痕 (25%)", "裂痕擴大 (50%)", "快要破殼了 (75%) ✨"];
+      badge.textContent = `${pet.eggName}・${stages[crackLevel]}`;
+    }
+
+    function renderHearts() {
+      const remaining = Math.max(0, 3 - wrongCount);
+      let html = "";
+      for (let i = 0; i < 3; i++) html += getHeartSVG(i < remaining);
+      document.getElementById("hearts-container").innerHTML = html;
+      document.getElementById("wrong-count-text").textContent = `(錯 ${wrongCount}/3)`;
+      document.getElementById("last-chance-warning").classList.toggle("hidden", wrongCount !== 3);
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      const qList = appData.questions[currentIslandId];
+      const qObj = qList[currentIndex];
+      const isl = getIslandMeta(currentIslandId);
+
+      const tag = document.getElementById("quiz-island-tag");
+      tag.className = `px-3 py-1 rounded-full font-black text-xs sm:text-sm ${isl.pillClass}`;
+      tag.textContent = `🏝️ ${isl.name}`;
+
+      document.getElementById("q-current-num").textContent = currentIndex + 1;
+      document.getElementById("q-total-num").textContent = qList.length;
+      document.getElementById("q-correct-count").textContent = correctCount;
+      document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / qList.length) * 100}%`;
+      document.getElementById("question-text").textContent = `${currentIndex + 1}. ${qObj.q}`;
+
+      renderHearts();
+      renderQuizEgg("anim-egg-wobble", false);
+
+      document.getElementById("egg-status-msg").textContent =
+        wrongCount === 3 ? "⚠️ 最後機會！蛋蛋很緊張，請仔細算喔！" : "蛋蛋暖呼呼的，期待你答對數學題！";
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("options-container").innerHTML = qObj.options.map((opt, idx) => `
+        <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}"
+          class="btn-3d w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 font-bold text-slate-800 text-base sm:text-lg flex items-start gap-3 transition-all">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-700 flex items-center justify-center text-sm font-black mt-0.5">${letters[idx]}</span>
+          <span class="leading-snug pt-0.5">${escapeHtml(opt)}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("feedback-box").classList.add("hidden");
+    }
+
+    function triggerSparkles() {
+      const fx = document.getElementById("egg-fx-layer");
+      fx.innerHTML = `
+        <span class="anim-sparkle absolute top-2 left-4 text-2xl">✨</span>
+        <span class="anim-sparkle absolute top-4 right-4 text-2xl" style="animation-delay:0.1s">⭐</span>
+        <span class="anim-sparkle absolute bottom-10 left-2 text-xl" style="animation-delay:0.15s">💛</span>
+        <span class="anim-sparkle absolute bottom-8 right-2 text-xl" style="animation-delay:0.2s">✨</span>
+      `;
+      setTimeout(() => { fx.innerHTML = ""; }, 950);
+    }
+
+    function selectOption(chosenIdx) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      const qList = appData.questions[currentIslandId];
+      const qObj = qList[currentIndex];
+      const isCorrect = chosenIdx === qObj.ans;
+      const letters = ["A", "B", "C", "D"];
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        btn.disabled = true;
+        if (i === qObj.ans) {
+          btn.className = "w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-black text-emerald-900 text-base sm:text-lg flex items-start gap-3";
+        } else if (i === chosenIdx && !isCorrect) {
+          btn.className = "w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-base sm:text-lg flex items-start gap-3";
+        } else {
+          btn.className = "w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 font-medium text-slate-400 text-base sm:text-lg flex items-start gap-3";
+        }
+      }
+
+      const fbBox = document.getElementById("feedback-box");
+      const fbIcon = document.getElementById("feedback-icon");
+      const fbTitle = document.getElementById("feedback-title");
+      const fbAnsLine = document.getElementById("feedback-ans-line");
+      const fbExplain = document.getElementById("feedback-explain");
+      const nextBtn = document.getElementById("next-q-btn");
+
+      fbExplain.textContent = qObj.exp ? `💡 解題小提示：${qObj.exp}` : "💡 解題小提示：仔細核對題目中的數量關係喔！";
+
+      if (isCorrect) {
+        correctCount++;
+        playCorrectSound();
+        document.getElementById("q-correct-count").textContent = correctCount;
+        renderQuizEgg("anim-egg-jump", false);
+        triggerSparkles();
+        document.getElementById("egg-status-msg").textContent = "太棒了！蛋蛋開心地跳了起來！🎉";
+
+        fbBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 space-y-3";
+        fbIcon.textContent = "🎉";
+        fbTitle.className = "font-black text-base sm:text-lg text-emerald-800";
+        fbTitle.textContent = "答對了！蛋蛋充滿能量！";
+        fbAnsLine.className = "text-sm font-bold text-emerald-700 mt-0.5";
+        fbAnsLine.textContent = `正解：(${letters[qObj.ans]}) ${qObj.options[qObj.ans]}`;
+        nextBtn.textContent = currentIndex === qList.length - 1 ? "✨ 迎接破殼！" : "下一題 ➜";
+        nextBtn.onclick = nextQuestion;
+      } else {
+        wrongCount++;
+        playWrongSound();
+        renderHearts();
+        renderQuizEgg("anim-egg-shake", true);
+
+        fbBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 space-y-3";
+        fbIcon.textContent = "💡";
+        fbTitle.className = "font-black text-base sm:text-lg text-rose-800";
+        fbAnsLine.className = "text-sm font-bold text-rose-700 mt-0.5";
+        fbAnsLine.textContent = `正確答案：(${letters[qObj.ans]}) ${qObj.options[qObj.ans]}`;
+
+        if (wrongCount >= 4) {
+          fbTitle.textContent = "答錯第 4 題了！蛋蛋能量耗盡...";
+          document.getElementById("egg-status-msg").textContent = "哎呀！答錯超過 3 題，蛋蛋要睡著了...";
+          nextBtn.textContent = "查看蛋蛋狀態 ➜";
+          nextBtn.onclick = showFailView;
+          fbBox.classList.remove("hidden");
+          setTimeout(() => {
+            if (currentView === "quiz" && wrongCount >= 4) showFailView();
+          }, 1600);
+          return;
+        }
+
+        fbTitle.textContent = "答錯了！看看解題小提示吧：";
+        document.getElementById("egg-status-msg").textContent =
+          wrongCount === 3 ? "⚠️ 最後機會！接下來的題目不能再錯囉！" : "蛋蛋嚇了一跳，沒關係，下一題加油！";
+        nextBtn.textContent = currentIndex === qList.length - 1 ? "✨ 迎接破殼！" : "下一題 ➜";
+        nextBtn.onclick = nextQuestion;
+      }
+
+      fbBox.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      playClickSound();
+      const qList = appData.questions[currentIslandId];
+      if (currentIndex < qList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSuccessView();
+      }
+    }
+
+    // =========================================================================
+    // 8. 畫面四（成功）與畫面五（失敗）
+    // =========================================================================
+    function showSuccessView() {
+      playHatchFanfare();
+      launchConfetti();
+      const isl = getIslandMeta(currentIslandId);
+      const pet = PET_TYPES.find(p => p.id === selectedEggId);
+      const total = appData.questions[currentIslandId].length;
+
+      document.getElementById("success-island-badge").textContent = `🏝️ ${isl.name}・挑戰過關！`;
+      document.getElementById("success-title").textContent = `破殼成功！「${pet.petName}」誕生了！`;
+      document.getElementById("success-stats").textContent = `答對 ${correctCount} / ${total} 題・答錯 ${wrongCount} 題（成功守住 3 題容錯！）`;
+      document.getElementById("hatched-pet-container").innerHTML = `<div class="anim-pet-bounce">${getPetSVG(pet.id, 210)}</div>`;
+
+      document.getElementById("pet-name-input").value = "";
+      document.getElementById("naming-box").classList.remove("hidden");
+      document.getElementById("saved-notice").classList.add("hidden");
+      switchView("success");
+    }
+
+    function showFailView() {
+      playFailSleepSound();
+      document.getElementById("fail-q-num").textContent = currentIndex + 1;
+      document.getElementById("fail-correct-num").textContent = correctCount;
+      document.getElementById("sleeping-egg-container").innerHTML = getSleepingEggSVG(210);
+      switchView("fail");
+    }
+
+    function launchConfetti() {
+      const colors = ["#f43f5e", "#fb923c", "#facc15", "#4ade80", "#38bdf8", "#a855f7"];
+      for (let i = 0; i < 65; i++) {
+        const div = document.createElement("div");
+        div.className = "confetti-piece";
+        div.style.left = Math.random() * 100 + "vw";
+        div.style.width = (8 + Math.random() * 8) + "px";
+        div.style.height = (8 + Math.random() * 12) + "px";
+        div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        div.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+        div.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+        div.style.animationDelay = (Math.random() * 0.6) + "s";
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 5000);
+      }
+    }
+
+    function savePetToGallery() {
+      playClickSound();
+      const pet = PET_TYPES.find(p => p.id === selectedEggId);
+      const isl = getIslandMeta(currentIslandId);
+      const customName = document.getElementById("pet-name-input").value.trim() || pet.petName;
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
+
+      appData.gallery.unshift({
+        id: Date.now(),
+        typeId: pet.id,
+        species: pet.petName,
+        name: customName,
+        islandId: isl.id,
+        islandName: isl.name,
+        date: dateStr,
+        score: `${correctCount}/${appData.questions[currentIslandId].length}`
+      });
+
+      persistData();
+      updateGalleryBadge();
+      document.getElementById("naming-box").classList.add("hidden");
+      document.getElementById("saved-notice").classList.remove("hidden");
+      showToast(`💖 已將「${customName}」收入寵物圖鑑！`);
+    }
+
+    // =========================================================================
+    // 9. 寵物圖鑑彈窗（依島嶼篩選）
+    // =========================================================================
+    function openGalleryModal() {
+      playClickSound();
+      setGalleryFilter("all");
+      document.getElementById("gallery-modal").classList.remove("hidden");
+    }
+
+    function closeGalleryModal() {
+      document.getElementById("gallery-modal").classList.add("hidden");
+    }
+
+    function setGalleryFilter(filterId) {
+      galleryFilter = filterId;
+      ["all", "8-1", "8-2", "8-3"].forEach(id => {
+        const btn = document.getElementById("gf-" + id);
+        btn.className = id === filterId
+          ? "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-pink-500 text-white shadow-sm"
+          : "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-pink-50";
+      });
+
+      const list = document.getElementById("gallery-list");
+      const filtered = filterId === "all"
+        ? appData.gallery
+        : appData.gallery.filter(item => item.islandId === filterId);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-500">
+            <div class="text-5xl mb-3">🥚</div>
+            <p class="font-bold text-base">這個分類目前還沒有小寵物喔！</p>
+            <p class="text-sm mt-1">快去登島答題，把可愛的小寵物孵出來吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const isl = getIslandMeta(item.islandId);
+        return `
+          <div class="rounded-2xl p-4 bg-gradient-to-b from-amber-50/70 to-white border-2 border-amber-200 text-center shadow-sm">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black mb-1 ${isl.pillClass}">🏝️ ${item.islandName}</span>
+            <div class="svg-box-gallery">${getPetSVG(item.typeId, 120)}</div>
+            <h4 class="font-black text-slate-800 text-lg mt-1">${escapeHtml(item.name)}</h4>
+            <p class="text-xs font-bold text-amber-700">${item.species}</p>
+            <div class="mt-2 flex items-center justify-center gap-2 text-[11px] text-slate-500 font-medium">
+              <span>📅 ${item.date}</span>
+              <span>⭐ ${item.score}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 10. 老師專屬編輯器（3 島分頁 + 批次匯入 + 逐題增刪改 + 重設）
+    // =========================================================================
+    function openEditorModal() {
+      playClickSound();
+      editorIslandId = currentIslandId || "8-1";
+      editorMode = "list";
+      renderEditorUI();
+      document.getElementById("editor-status-msg").textContent = "";
+      document.getElementById("editor-modal").classList.remove("hidden");
+    }
+
+    function closeEditorModal() {
+      document.getElementById("editor-modal").classList.add("hidden");
+      if (currentView === "map") renderIslandsMap();
+    }
+
+    function switchEditorIsland(islandId) {
+      editorIslandId = islandId;
+      document.getElementById("editor-status-msg").textContent = "";
+      renderEditorUI();
+    }
+
+    function switchEditorMode(mode) {
+      editorMode = mode;
+      renderEditorUI();
+    }
+
+    function renderEditorUI() {
+      ["8-1", "8-2", "8-3"].forEach(id => {
+        const btn = document.getElementById("ed-isl-" + id);
+        btn.className = id === editorIslandId
+          ? "px-4 py-2 rounded-t-xl font-black text-xs sm:text-sm bg-white text-sky-700 border-t-2 border-x-2 border-sky-200"
+          : "px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm text-slate-500 hover:text-slate-700";
+      });
+
+      const isList = editorMode === "list";
+      document.getElementById("editor-panel-list").classList.toggle("hidden", !isList);
+      document.getElementById("editor-panel-batch").classList.toggle("hidden", isList);
+      document.getElementById("add-q-btn").classList.toggle("hidden", !isList);
+      document.getElementById("ed-mode-list").className = isList
+        ? "px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-sky-600 text-white"
+        : "px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-600 border border-slate-300";
+      document.getElementById("ed-mode-batch").className = !isList
+        ? "px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-sky-600 text-white"
+        : "px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-600 border border-slate-300";
+
+      renderEditorList();
+      fillBatchTextarea();
+    }
+
+    function renderEditorList() {
+      const qList = appData.questions[editorIslandId];
+      const container = document.getElementById("editor-panel-list");
+      container.innerHTML = qList.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-black text-sky-700 text-sm">第 ${idx + 1} 題</span>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-600 flex items-center gap-1">
+                正解：
+                <select id="ed-ans-${idx}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-emerald-700">
+                  <option value="0" ${item.ans === 0 ? "selected" : ""}>A (1)</option>
+                  <option value="1" ${item.ans === 1 ? "selected" : ""}>B (2)</option>
+                  <option value="2" ${item.ans === 2 ? "selected" : ""}>C (3)</option>
+                  <option value="3" ${item.ans === 3 ? "selected" : ""}>D (4)</option>
+                </select>
+              </label>
+              <button onclick="deleteQuestionFromIsland(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs">
+                🗑️ 刪除
+              </button>
+            </div>
+          </div>
+          <input id="ed-q-${idx}" type="text" value="${escapeAttr(item.q)}" placeholder="請輸入題目"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <input id="ed-opt-${idx}-${oIdx}" type="text" value="${escapeAttr(opt)}" placeholder="選項 ${['A','B','C','D'][oIdx]}"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700" />
+            `).join("")}
+          </div>
+          <input id="ed-exp-${idx}" type="text" value="${escapeAttr(item.exp || '')}" placeholder="💡 解題小提示（選填）"
+            class="w-full px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50/50 text-xs sm:text-sm text-slate-700" />
+        </div>
+      `).join("");
+    }
+
+    function fillBatchTextarea() {
+      const qList = appData.questions[editorIslandId];
+      document.getElementById("batch-textarea").value = qList.map(item =>
+        `${item.q} | ${item.options[0]} | ${item.options[1]} | ${item.options[2]} | ${item.options[3]} | ${item.ans + 1}${item.exp ? ' | ' + item.exp : ''}`
+      ).join("\n");
+    }
+
+    function addNewQuestionToIsland() {
+      collectListInputsToState();
+      appData.questions[editorIslandId].push({
+        q: "請輸入新題目內容",
+        options: ["選項 A", "選項 B", "選項 C", "選項 D"],
+        ans: 0,
+        exp: ""
+      });
+      renderEditorList();
+      const panel = document.getElementById("editor-panel-list");
+      panel.scrollTop = panel.scrollHeight;
+    }
+
+    function deleteQuestionFromIsland(idx) {
+      if (appData.questions[editorIslandId].length <= 1) {
+        showToast("⚠️ 每座島嶼至少要保留 1 題喔！");
+        return;
+      }
+      collectListInputsToState();
+      appData.questions[editorIslandId].splice(idx, 1);
+      renderEditorList();
+    }
+
+    function collectListInputsToState() {
+      const qList = appData.questions[editorIslandId];
+      for (let i = 0; i < qList.length; i++) {
+        const qEl = document.getElementById(`ed-q-${i}`);
+        if (!qEl) continue;
+        qList[i] = {
+          q: qEl.value.trim() || "未填寫題目",
+          options: [0, 1, 2, 3].map(o => document.getElementById(`ed-opt-${i}-${o}`).value.trim() || `選項 ${o + 1}`),
+          ans: parseInt(document.getElementById(`ed-ans-${i}`).value, 10) || 0,
+          exp: document.getElementById(`ed-exp-${i}`).value.trim()
+        };
+      }
+    }
+
+    function saveCurrentIslandList() {
+      if (editorMode === "list") collectListInputsToState();
+      persistData();
+      fillBatchTextarea();
+      document.getElementById("editor-status-msg").textContent = `✅ 「${getIslandMeta(editorIslandId).name}」共 ${appData.questions[editorIslandId].length} 題已儲存！`;
+      showToast("💾 本島題庫已儲存！");
+    }
+
+    function applyBatchImport() {
+      const raw = document.getElementById("batch-textarea").value.trim();
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const parts = line.split("|").map(s => s.trim());
+        if (parts.length >= 6) {
+          const ansNum = parseInt(parts[5], 10);
+          parsed.push({
+            q: parts[0],
+            options: [parts[1], parts[2], parts[3], parts[4]],
+            ans: (ansNum >= 1 && ansNum <= 4) ? ansNum - 1 : 0,
+            exp: parts[6] || ""
+          });
+        }
+      }
+      if (parsed.length === 0) {
+        showToast("⚠️ 格式不符，請確認每行皆用 | 分隔！");
+        return;
+      }
+      appData.questions[editorIslandId] = parsed;
+      persistData();
+      renderEditorList();
+      document.getElementById("editor-status-msg").textContent = `✅ 已批次匯入 ${parsed.length} 題至「${getIslandMeta(editorIslandId).name}」！`;
+      showToast(`📥 已套用 ${parsed.length} 題！`);
+    }
+
+    function resetCurrentIslandQuestions() {
+      appData.questions[editorIslandId] = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS[editorIslandId]));
+      persistData();
+      renderEditorUI();
+      document.getElementById("editor-status-msg").textContent = `🔄 已重設「${getIslandMeta(editorIslandId).name}」預設題庫！`;
+      showToast("🔄 已恢復本島預設 10 題！");
+    }
+
+    // =========================================================================
+    // 11. 工具函式與初始化
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadData();
+      renderIslandsMap();
+    });
+  </script>
+</body>
+</html>
